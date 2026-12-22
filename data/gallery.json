@@ -1,7 +1,7 @@
 {
   "event": {
     "title": "Regenerative Transition",
-    "organiser": "GVK Society",
+    "organiser": "Raddis",
     "subtitle": "A photographic collection of moments, people and collective action.",
     "intro": "Photographs from Regenerative Transition, shared with our partners, delegates and participants.",
     "contactEmail": ""
@@ -39,10 +39,7 @@
       }
     ],
     "farmers-communities": [
-      {
-        "url": "https://github.com/Winsome-code/RegenerativeTransition/releases/download/photos-farmers-communities/farmers-communities-part1-d73b3dc7.zip",
-        "size": 5005362
-      }
+
     ]
   }
 }
