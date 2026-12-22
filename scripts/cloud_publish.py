@@ -58,15 +58,24 @@ def inbox_assets(up, release):
 
 
 def restore(pipe, category):
-    """The runner starts empty, so fetch published copies before rebuilding a ZIP."""
-    images = [p for p in manifest.load(pipe.repo)["images"] if p["category"] == category]
+    """The runner starts empty, so fetch published copies before rebuilding a ZIP.
+    Entries whose file is missing from the release are dropped so the run can continue."""
+    data = manifest.load(pipe.repo)
+    images = [p for p in data["images"] if p["category"] == category]
     if not images:
         return
     assets = pipe.up.assets(f"photos-{category}")
     for p in images:
+        if p["asset"] not in assets:
+            print(f"::warning::{p['filename']} is missing from the release. Removed from the gallery; upload it again.")
+            data["images"].remove(p)
+            for f in (pipe.repo / p["preview"], pipe.repo / p["thumb"]):
+                f.unlink(missing_ok=True)
+            continue
         dest = pipe._public_path(p)
         if not dest.exists():
             download(pipe.up, assets[p["asset"]], dest)
+    manifest.save(pipe.repo, data)
 
 
 def run(pipe, temp, env):
@@ -100,7 +109,7 @@ def run(pipe, temp, env):
         restore(pipe, category)
         for release in releases:
             files = {}
-            listed = inbox_assets(pipe.up, release)
+            listed = inbox_assets(pipe.up, release) or release.get("assets") or []
             print(f"{release.get('name') or release.get('tag_name')}: {len(listed)} file(s) attached: "
                   f"{[a['name'] + ' (' + a['state'] + ')' for a in listed][:20]}")
             for asset in listed:
