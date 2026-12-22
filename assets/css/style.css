@@ -1,0 +1,31 @@
+:root{--bg:#f7f4ee;--ink:#2b2a28;--mute:#6f6b64;--line:#ddd7cc}
+*{box-sizing:border-box}
+body{margin:0;padding:0 clamp(12px,4vw,56px) 64px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{padding:64px 0 32px;max-width:720px}
+h1{font:400 clamp(2.2rem,6vw,4.4rem)/1.05 Georgia,serif;margin:0 0 16px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;color:var(--mute)}
+.subtitle{font:italic 1.25rem Georgia,serif;margin:0}
+.intro,#status,.downloads{color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-block:1px solid var(--line);padding:14px 0}
+#filters{display:flex;flex-wrap:wrap;gap:8px}
+button,input,.button{font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input{cursor:text;min-width:240px}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0;font-size:.85rem}
+#grid{columns:4 260px;column-gap:18px;margin-top:20px}
+.card{display:block;width:100%;margin:0 0 18px;padding:0;border:0;border-radius:6px;overflow:hidden;break-inside:avoid;background:var(--line)}
+.card img{display:block;width:100%;height:auto;transition:transform .4s,opacity .4s}
+.card:hover img{transform:scale(1.025);opacity:.92}
+.card.broken{padding:32px 12px;color:var(--mute)}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:#121110;color:#eee}
+dialog[open]{display:flex;align-items:center;gap:8px}
+figure{flex:1;min-width:0;margin:0;text-align:center}
+#large{max-width:100%;max-height:74vh;max-height:74dvh}
+figcaption{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:12px}
+#meta{color:#aaa;font-size:.85rem}
+.report{color:#aaa;font-size:.8rem;margin-left:10px}
+dialog button,dialog .button{border-color:#555}
+#close{position:absolute;top:12px;right:12px;z-index:1}
+#prev,#next{font-size:1.6rem;padding:4px 14px}
+@media(max-width:600px){#grid{columns:2;column-gap:10px}.card{margin-bottom:10px}input{width:100%}#prev,#next{position:absolute;bottom:12px}#prev{left:12px}#next{right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

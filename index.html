@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regenerative Transition – Photo Gallery</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <p id="organiser" class="kicker"></p>
+  <h1 id="title">Regenerative Transition</h1>
+  <p id="subtitle" class="subtitle"></p>
+  <p id="intro" class="intro"></p>
+</header>
+<nav>
+  <div id="filters"></div>
+  <input id="search" type="search" placeholder="Search photographs" aria-label="Search photographs">
+</nav>
+<div id="downloads" class="downloads"></div>
+<p id="status" role="status">Loading photographs…</p>
+<main id="grid"></main>
+
+<dialog id="viewer" aria-label="Photograph viewer">
+  <button id="close" aria-label="Close">✕</button>
+  <button id="prev" aria-label="Previous">‹</button>
+  <figure>
+    <img id="large" alt="">
+    <figcaption>
+      <strong id="caption"></strong>
+      <span id="meta"></span>
+      <span>
+        <a id="download" class="button">Download original (full resolution)</a>
+        <a id="report" class="report" hidden>Report a broken link</a>
+      </span>
+    </figcaption>
+  </figure>
+  <button id="next" aria-label="Next">›</button>
+</dialog>
+
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/lightbox.js"></script>
+<script src="assets/js/gallery.js"></script>
+</body>
+</html>

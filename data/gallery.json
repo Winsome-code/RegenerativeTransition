@@ -1,0 +1,17 @@
+{
+  "event": {
+    "title": "Regenerative Transition",
+    "organiser": "GVK Society",
+    "subtitle": "A photographic collection of moments, people and collective action.",
+    "intro": "Photographs from Regenerative Transition, shared with our partners, delegates and participants.",
+    "contactEmail": ""
+  },
+  "categories": [
+    { "id": "event-highlights", "name": "Event Highlights" },
+    { "id": "speakers-delegates", "name": "Speakers & Delegates" },
+    { "id": "farmers-communities", "name": "Farmers & Communities" },
+    { "id": "field-visits", "name": "Field Visits" }
+  ],
+  "images": [],
+  "zips": {}
+}
