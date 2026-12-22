@@ -7,7 +7,7 @@ from pathlib import Path
 import piexif
 from PIL import Image, ImageOps
 
-EXTENSIONS = {".jpg", ".jpeg", ".png"}
+EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 
 def sha256(path):
@@ -52,6 +52,26 @@ def _strip_xmp(data):
     return bytes(out + data[i:])
 
 
+def _strip_webp(data):
+    """Remove EXIF and XMP chunks from a WebP file without re-encoding."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return data
+    out, i = bytearray(), 12
+    while i + 8 <= len(data):
+        tag, size = data[i:i + 4], int.from_bytes(data[i + 4:i + 8], "little")
+        end = i + 8 + size + (size & 1)
+        chunk = bytearray(data[i:end])
+        if tag in (b"EXIF", b"XMP "):
+            i = end
+            continue
+        if tag == b"VP8X":
+            chunk[8] &= ~0x0C  # clear the EXIF and XMP flags
+        out += chunk
+        i = end
+    body = b"WEBP" + bytes(out)
+    return b"RIFF" + len(body).to_bytes(4, "little") + body
+
+
 def public_copy(src, dest):
     """Full-resolution copy without GPS data. JPEG pixels are not re-encoded."""
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -63,6 +83,9 @@ def public_copy(src, dest):
             if im.mode == "P":
                 clean.putpalette(im.getpalette())
             clean.save(dest, "PNG", icc_profile=im.info.get("icc_profile"))
+        return
+    if src.suffix.lower() == ".webp":
+        dest.write_bytes(_strip_webp(src.read_bytes()))
         return
     shutil.copyfile(src, dest)
     dest.write_bytes(_strip_xmp(dest.read_bytes()))
