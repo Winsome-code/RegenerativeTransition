@@ -8,7 +8,7 @@ h1{font:300 clamp(2.4rem,7vw,5.2rem)/1.15 Roboto,sans-serif;text-transform:upper
 #status,.downloads{color:var(--mute)}
 nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-block:1px solid var(--line);padding:14px 0}
 #filters{display:flex;flex-wrap:wrap;gap:8px}
-button,input,.button{font:inherit;font-size:.95rem;border:1px solid var(--ink);border-radius:999px;padding:7px 18px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+button,input,.button{font:inherit;font-size:.95rem;border:0.5px solid var(--ink);border-radius:999px;padding:7px 18px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 button:hover,.button:hover,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 input{cursor:text;min-width:240px;border-color:#555}
 input:hover{border-color:var(--accent)}
