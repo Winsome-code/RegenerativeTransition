@@ -100,7 +100,10 @@ def run(pipe, temp, env):
         restore(pipe, category)
         for release in releases:
             files = {}
-            for asset in inbox_assets(pipe.up, release):
+            listed = inbox_assets(pipe.up, release)
+            print(f"{release.get('name') or release.get('tag_name')}: {len(listed)} file(s) attached: "
+                  f"{[a['name'] + ' (' + a['state'] + ')' for a in listed][:20]}")
+            for asset in listed:
                 if Path(asset["name"]).suffix.lower() not in EXTENSIONS:
                     print(f"::warning::Skipped {asset['name']} (JPEG/PNG only)")
                     continue
