@@ -24,16 +24,23 @@ def download(up, asset, dest):
 
 def drafts(up):
     """{category id: release} for unpublished inbox releases."""
-    found, page = {}, 1
+    found, page, seen = {}, 1, []
     while True:
         r = up.http.get(f"{API}/repos/{up.repo}/releases",
                         params={"per_page": 100, "page": page}, timeout=60)
         r.raise_for_status()
         for release in r.json():
-            name = (release["name"] or "").strip().lower()
-            if release["draft"] and name.startswith("inbox-"):
-                found.setdefault(name[6:], []).append(release)
+            if not release["draft"]:
+                continue
+            seen.append(release["name"] or release["tag_name"])
+            for label in (release["name"], release["tag_name"]):
+                label = (label or "").strip().lower()
+                if label.startswith("inbox-"):
+                    found.setdefault(label[6:], []).append(release)
+                    break
         if len(r.json()) < 100:
+            print(f"Draft releases seen: {seen or 'none'}")
+            print(f"Inbox categories found: {list(found) or 'none'}")
             return found
         page += 1
 
