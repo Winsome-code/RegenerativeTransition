@@ -10,7 +10,7 @@
     return;
   }
   const { event, categories, images } = data;
-  for (const k of ['organiser', 'title', 'subtitle', 'intro']) $(k).textContent = event[k] || '';
+  for (const k of ['title', 'subtitle']) $(k).textContent = event[k] || '';
   const names = Object.fromEntries(categories.map(c => [c.id, c.name]));
   let active = 'all';
 
