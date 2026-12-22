@@ -114,7 +114,7 @@ def run(pipe, temp, env):
                   f"{[a['name'] + ' (' + a['state'] + ')' for a in listed][:20]}")
             for asset in listed:
                 if Path(asset["name"]).suffix.lower() not in EXTENSIONS:
-                    print(f"::warning::Skipped {asset['name']} (JPEG/PNG only)")
+                    print(f"::warning::Skipped {asset['name']} (JPEG, PNG or WebP only)")
                     continue
                 dest = temp / "inbox" / str(release["id"]) / asset["name"]
                 download(pipe.up, asset, dest)
