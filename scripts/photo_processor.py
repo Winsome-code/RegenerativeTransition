@@ -88,7 +88,7 @@ class App:
     def add(self, paths):
         new = [p for p in paths if Path(p).suffix.lower() in EXTENSIONS and p not in self.files]
         self.files += new
-        self.log(f"{len(new)} added, {len(self.files)} selected (JPEG/PNG only).")
+        self.log(f"{len(new)} added, {len(self.files)} selected (JPEG, PNG or WebP only).")
 
     def add_files(self):
         self.add(list(filedialog.askopenfilenames()))
