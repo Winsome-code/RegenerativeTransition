@@ -7,25 +7,11 @@
     "contactEmail": ""
   },
   "categories": [
-    {
-      "id": "event-highlights",
-      "name": "Event Highlights"
-    },
-    {
-      "id": "speakers-delegates",
-      "name": "Speakers & Delegates"
-    },
-    {
-      "id": "farmers-communities",
-      "name": "Farmers & Communities"
-    },
-    {
-      "id": "field-visits",
-      "name": "Field Visits"
-    }
+    { "id": "event-highlights", "name": "Event Highlights" },
+    { "id": "others", "name": "Others" },
+    { "id": "farmers-communities", "name": "Farmers & Communities" },
+    { "id": "field-visits", "name": "Field Visits" }
   ],
   "images": [],
-  "zips": {
-
-  }
+  "zips": {}
 }
