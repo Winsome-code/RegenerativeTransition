@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 595 595" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-51218.6,-10578.2)">
+        <g transform="matrix(0.915673,0,0,0.972022,4316.35,293.477)">
+            <g transform="matrix(1.09209,0,0,1.02878,-4711.63,-262.566)">
+                <circle cx="51513.7" cy="10837.1" r="297.137" style="fill:rgb(235,83,51);"/>
+            </g>
+        </g>
+        <g transform="matrix(0.915673,0,0,0.972022,4316.35,293.477)">
+            <g transform="matrix(2.51587,0,0,2.37002,51609.7,10954.5)">
+                <path d="M0,-57.411C0,-63.142 -2.173,-67.972 -6.515,-71.9C-10.616,-75.591 -17.214,-77.436 -26.315,-77.436L-29.394,-77.436L-36.292,-37.271C-28.574,-35.026 -10.548,-37.474 -6.515,-42.805C-2.979,-47.479 0,-51.68 0,-57.411M39.213,51.92L-12.46,51.92L-41.054,-7.467L-52.181,51.92L-93.778,51.92L-65.657,-109.331L-5.026,-109.331C13.879,-109.331 27.863,-103.62 36.918,-92.203C44.263,-82.989 46.277,-72.159 46.277,-59.715C46.277,-45.461 29.579,-15.562 1.722,-13.657L39.213,51.92Z" style="fill:white;fill-rule:nonzero;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.915673,0,0,0.972022,4316.35,293.477)">
+            <g transform="matrix(1.09209,0,0,1.02878,-4713.86,-301.924)">
+                <path d="M51469.7,10865L51495.9,10740.7L51590.7,10744.8L51602.8,10811.9L51577.5,10865L51469.7,10865Z" style="fill:white;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.915673,0,0,0.972022,4316.35,293.477)">
+            <g transform="matrix(1.86634,0,0,1.75815,52228.1,11058)">
+                <path d="M-331.172,-157.744C-321.85,-123.866 -347.881,-99.104 -380.436,-109.135C-383.117,-146.087 -365.023,-161.642 -331.172,-157.744" style="fill:rgb(235,83,51);fill-rule:nonzero;"/>
+            </g>
+        </g>
+    </g>
+</svg>
