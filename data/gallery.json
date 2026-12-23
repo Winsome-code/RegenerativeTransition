@@ -7,10 +7,10 @@
     "contactEmail": ""
   },
   "categories": [
+    { "id": "field-visits", "name": "Field Visits" },
     { "id": "event-highlights", "name": "Event Highlights" },
-    { "id": "others", "name": "Others" },
     { "id": "farmers-communities", "name": "Farmers & Communities" },
-    { "id": "field-visits", "name": "Field Visits" }
+    { "id": "others", "name": "Others" }
   ],
   "images": [],
   "zips": {}
